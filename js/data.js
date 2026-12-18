@@ -151,7 +151,7 @@ export const STATIONEN = [
       { k: 'task', t: 'cls', q: 'Welche Rolle spielt das Wasser-Molekül?', cats: ['Base (nimmt Proton auf)', 'Säure (gibt Proton ab)'],
         items: [['{HCl} + {H2O} → {Cl^-} + {H3O^+}', 0], ['{NH3} + {H2O} ⇌ {NH4^+} + {OH^-}', 1], ['{CH3COOH} + {H2O} ⇌ {CH3COO^-} + {H3O^+}', 0]],
         ex: 'Das Wasser-Molekül kann je nach Partner beides sein: Fachwort <b>Ampholyt</b> (Ausblick Oberstufe).' },
-      { k: 'task', t: 'mc', q: 'Warum gibt eine {NH3}-Lösung ({NH3} in Wasser) alkalisch gefärbten Indikator?',
+      { k: 'task', t: 'mc', q: 'Warum färbt eine {NH3}-Lösung ({NH3} in Wasser) den Universalindikator blau (Zeichen für eine alkalische Lösung)?',
         opts: ['Es entstehen {OH^-}-Ionen, weil das Wasser ein Proton an {NH3} abgibt.', 'Weil {NH3} selbst {OH^-}-Ionen enthält.', 'Weil {NH3} ein Proton abgibt.', 'Weil Wasser ein Metall enthält.'], a: 0,
         fb: { 1: '{NH3}-Moleküle enthalten keine {OH^-}-Ionen. Sie entstehen erst bei der Reaktion mit Wasser.', 2: '{NH3} nimmt Protonen auf (Base), es gibt sie nicht ab.', 3: 'Wasser enthält kein Metall.' },
         ex: 'Alkalisch heißt: viele {OH^-}-Ionen. Sie entstehen, wenn Wasser ein Proton an {NH3} abgibt: {NH3} + {H2O} ⇌ {NH4^+} + {OH^-}.' },

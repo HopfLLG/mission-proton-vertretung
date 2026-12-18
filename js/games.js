@@ -224,7 +224,7 @@ export const FAELLE = [
     geo: { clue: 'Das Proton ist positiv. Es wandert zum Wasser-Molekül.', q: 'Welche Ladung hat das Teilchen, das aus {H2O} entsteht?', o: ['+1 ({H3O^+})', '−1 ({OH^-})', 'keine', '+2'] },
     ww: { clue: REGEL, q: 'Wie heißt {HCl} in dieser Reaktion?', o: ['Säure (Protonendonator)', 'Base (Protonenakzeptor)', 'Salz', 'Zuschauer'] },
     prog: { clue: 'Frag dein Team: Wer gibt ab, wer nimmt auf? Was bleibt vom {HCl} übrig?', q: 'Welche Teilchen sind in Salzsäure?', o: ['{H3O^+} und {Cl^-}', '{H2} und {Cl2}', '{HCl}-Moleküle und {OH^-}', '{Na^+} und {Cl^-}'] } },
-  { t: 'Ammoniak im Wasser', intro: 'Eine {NH3}-Lösung färbt Indikator alkalisch. Dabei enthält {NH3} gar kein {OH^-}.',
+  { t: 'Ammoniak im Wasser', intro: 'Eine {NH3}-Lösung färbt Universalindikator blau (alkalisch). Dabei enthält {NH3} gar kein {OH^-}.',
     en: { clue: 'Das {NH3}-Molekül hat ein freies Elektronenpaar am N-Atom. Das Wasser-Molekül hat H-Atome.', q: 'Welches Teilchen nimmt das Proton auf?', o: ['{NH3}', '{H2O}', 'beide', 'keines'] },
     geo: { clue: '{NH3} nimmt ein Proton (+) auf. {H2O} gibt eines ab.', q: 'Welche Teilchen entstehen?', o: ['{NH4^+} und {OH^-}', '{NH2^-} und {H3O^+}', '{N2} und {H2}', '{NH4^-} und {OH^+}'] },
     ww: { clue: REGEL, q: 'Welche Rolle hat Wasser in dieser Reaktion?', o: ['Säure (gibt ein Proton ab)', 'Base (nimmt ein Proton auf)', 'Zuschauer', 'Salz'] },
