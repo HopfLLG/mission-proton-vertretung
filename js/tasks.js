@@ -169,11 +169,11 @@ function order(task, body, foot, msg, finish) {
 // ---------- Freitext auf Papier mit Erwartungshorizont (Selbstkontrolle) ----------
 function self(task, body, foot, msg, finish) {
   const max = task.check.reduce((s, [p]) => s + p, 0);
-  body.append(h('p', { class: 'hint' }, `✍️ Schreibe deine Antwort auf Papier (${de(max)} Punkte). Öffne danach den Erwartungshorizont.`));
+  body.append(h('p', { class: 'hint' }, `✍️ Schreibe deine Antwort in GoodNotes (oder auf Papier) (${de(max)} Punkte). Öffne danach den Erwartungshorizont.`));
   const open = btn('Ich habe geschrieben: Erwartungshorizont zeigen', () => {
     open.remove();
     const boxes = [];
-    const list = h('div', { class: 'ehz' }, h('p', { class: 'hint' }, 'Hake nur ab, was wirklich auf deinem Blatt steht.'), ...task.check.map(([p, t]) => {
+    const list = h('div', { class: 'ehz' }, h('p', { class: 'hint' }, 'Hake nur ab, was wirklich in deinen Notizen steht.'), ...task.check.map(([p, t]) => {
       const c = h('input', { type: 'checkbox', onchange: sum }); boxes.push([c, p]);
       return h('label', { class: 'ehrow' }, c, h('span', { html: rich(t) }), h('b', {}, `${de(p, p % 1 ? 1 : 0)} P`));
     }));
@@ -184,7 +184,7 @@ function self(task, body, foot, msg, finish) {
     sum();
     const ok = btn('Punkte übernehmen', () => {
       const sc = val() / max; ok.remove(); boxes.forEach(([c]) => (c.disabled = true)); beep(sc >= .5 ? 'ok' : 'tick');
-      say(msg, sc >= .75 ? 'good' : 'warn', sc >= .9 ? '✅ Stark!' : sc >= .5 ? '👍 Gute Grundlage. Ergänze die fehlenden Punkte auf deinem Blatt.' : '🔁 Ergänze die fehlenden Punkte auf deinem Blatt und wiederhole die passende Station.');
+      say(msg, sc >= .75 ? 'good' : 'warn', sc >= .9 ? '✅ Stark!' : sc >= .5 ? '👍 Gute Grundlage. Ergänze die fehlenden Punkte in deinen Notizen.' : '🔁 Ergänze die fehlenden Punkte auf deinem Blatt und wiederhole die passende Station.');
       finish(sc);
     }, 'btn primary');
     foot.append(ok);

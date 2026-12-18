@@ -254,15 +254,15 @@ function viewStart(root) {
       h('ol', { class: 'rules' },
         h('li', { html: '<b>Pflicht (mindestens):</b> Station 0 bis 4 vollständig. Alle Aufgaben bearbeiten und die Laborziele der Protonen-Fähre erfüllen. Das sind etwa 55 bis 65 Minuten und das Stundenziel.' }),
         h('li', { html: '<b>Zusatz</b> für Schnelle: Station 6 „Neutralisation neu gedacht“, danach Station 7 „Verdünnen ≠ Neutralisieren“ und die Bonus-Station 5. Das schaffen nicht alle. Wichtiger ist, dass die Pflicht gründlich bearbeitet ist.' }),
-        h('li', { html: '<b>Ins Heft:</b> Schreibe den <b>Hefteintrag „Voraussetzungen für Säure und Base“</b> (Ende von Station 2), die <b>Merkkarte</b> (Ende von Station 4) und die Gleichung der Neutralisation (Station 6) ab.' }),
-        h('li', { html: '<b>Arbeitsweise:</b> allein und leise, mit deinem Gerät und deinem Heft. Lies die Rückmeldungen zu falschen Antworten. Du hast pro Aufgabe einen zweiten Versuch. Der erste Versuch zählt voll, der zweite halb. Rate nicht, lies die Hinweise.' }),
+        h('li', { html: '<b>In GoodNotes:</b> Schreibe den <b>Eintrag „Voraussetzungen für Säure und Base“</b> (Ende von Station 2) und die <b>Merkkarte</b> (Ende von Station 4) in deine Notizen. Bei Station 6 zusätzlich die Gleichung der Neutralisation. Die Seite mit den Notizen musst du am Ende nicht abgeben, sie gehört in deine Mappe.' }),
+        h('li', { html: '<b>Arbeitsweise:</b> allein und leise, mit deinem iPad. Die Mission läuft im Browser, deine Notizen schreibst du in GoodNotes (oder deiner Notizen-App). Lies die Rückmeldungen zu falschen Antworten. Du hast pro Aufgabe einen zweiten Versuch. Der erste Versuch zählt voll, der zweite halb. Rate nicht, lies die Hinweise.' }),
         h('li', { html: '<b>Hilfe:</b> erst Text und Hinweis lesen, dann leise die Sitznachbarin oder den Sitznachbarn fragen, dann die Aufsicht.' }))),
     h('div', { class: 'card' }, h('h2', {}, '⏱ Zeitplan für 90 Minuten'),
       h('table', { class: 'ttab zeit' }, h('thead', {}, h('tr', {}, h('th', {}, 'Stufe'), h('th', {}, 'Was'), h('th', {}, 'Wann'), h('th', {}, ''))),
         h('tbody', {},
           row('Pflicht', 'Stationen 0 bis 4 (Stundenziel)', 'Brønsted entdecken: Voraussetzungen für Säure und Base, Protonen-Fähre', 'Min. 10 bis 70', pf),
           row('Zusatz', 'Station 6, dann 7 und Bonus 5', 'Neutralisation als Protonenübertragung; Verdünnen oder Neutralisieren?', 'ab Min. 70, wenn Zeit bleibt', ['neutral']))),
-      h('p', { class: 'note' }, 'Die letzten 5 Minuten: Heft abschließen, Station sauber beenden. Die Spiele sind heute gesperrt.')),
+      h('p', { class: 'note' }, 'Die letzten 5 Minuten: Notizen abschließen, Station sauber beenden. Die Spiele sind heute gesperrt.')),
     h('div', { class: 'card' }, h('h2', {}, '📊 Dein Stand'), h('p', { html: `Pflicht: <b>${nPf} von 5</b> Stationen geschafft.` }),
       h('div', { class: 'xpbar big' }, h('i', { style: `width:${nPf / 5 * 100}%` }))),
     h('p', { class: 'center' }, h('a', { class: 'btn primary xl', href: '#/karte' }, 'Los geht’s: zur Missionskarte 🚀')),
@@ -325,7 +325,7 @@ function viewStation(root, id) {
     nav.append(next);
     if (s.k === 'info') {
       body.append(h('div', { class: 'card info' }, h('h3', {}, s.h), h('div', { html: rich(s.html) })));
-      if (s.merk) body.querySelector('.info').append(h('button', { class: 'btn ghost sm', onclick: () => window.print() }, '🖨️ Merkkarte drucken'));
+      if (s.merk) body.querySelector('.info').append(h('button', { class: 'btn ghost sm', onclick: () => window.print() }, '📄 Merkkarte sichern (PDF)'));
     }
     if (s.k === 'task') {
       next.disabled = true;

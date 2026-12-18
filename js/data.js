@@ -67,7 +67,7 @@ export const STATIONEN = [
         opts: ['Erst im Wasser entstehen Ionen, die den Indikator verfärben.', 'Im Gas ist zu wenig Chlorwasserstoff.', 'Wasser ist selbst eine Säure.', 'Das Papier reagiert nur auf Flüssigkeiten.'], a: 0,
         fb: { 1: 'Auch in konzentriertem Gas bleibt trockenes Papier unverändert. Es kommt auf die Teilchen an, die im Wasser entstehen.', 2: 'Reines Wasser ist neutral (pH 7).', 3: 'Der Unterschied liegt nicht am Aggregatzustand, sondern an dem, was mit dem {HCl} im Wasser geschieht.' },
         ex: 'Im Wasser reagieren die {HCl}-Moleküle mit den Wasser-Molekülen: Es entstehen Ionen. Genau das untersuchst du in dieser Mission.' },
-      { k: 'info', h: 'Deine Leitfrage', html: `<div class="merk"><b>Leitfrage:</b> Was passiert mit dem H-Atom des {HCl}-Moleküls, wenn es in Wasser gelöst wird? <br>Notiere deine Vermutung. Du hast schon ein Modell dazu gebaut (Choice-Board). Hier prüfst du es mit der Protonen-Fähre. Schreibe deine Vermutung in dein Heft.</div>` },
+      { k: 'info', h: 'Deine Leitfrage', html: `<div class="merk"><b>Leitfrage:</b> Was passiert mit dem H-Atom des {HCl}-Moleküls, wenn es in Wasser gelöst wird? <br>Notiere deine Vermutung in GoodNotes. Du hast schon ein Modell dazu gebaut (Choice-Board). Hier prüfst du es mit der Protonen-Fähre. Schreibe deine Vermutung in GoodNotes.</div>` },
     ],
   },
   {
@@ -90,7 +90,7 @@ export const STATIONEN = [
   },
   {
     id: 'voraus', stufe: 'Pflicht', nr: 2, icon: '🔑', titel: 'Wer kann was?', kurz: 'Voraussetzungen für Säure und Base, Schritt für Schritt', min: 15,
-    ziel: 'Du nennst die Voraussetzungen, unter denen ein Teilchen als Säure (saures H-Atom) und als Base (freies Elektronenpaar) wirken kann, und schreibst sie als Hefteintrag auf.',
+    ziel: 'Du nennst die Voraussetzungen, unter denen ein Teilchen als Säure (saures H-Atom) und als Base (freies Elektronenpaar) wirken kann, und schreibst sie als Eintrag in GoodNotes auf.',
     steps: [
       { k: 'info', h: 'Schritt 1: Wer kann ein Proton abgeben?', html: `${ILL.voraussetzungS}
         <p>Ein Teilchen kann nur ein Proton abgeben, wenn es überhaupt ein <b>H-Atom</b> hat. Aber nicht jedes H-Atom lässt sich leicht abgeben. Es muss in einer <b>polaren Bindung</b> sitzen: Das H-Atom trägt dann eine positive Teilladung <span class="dp">δ+</span> und lässt sich als {H^+} abspalten. Ein solches H-Atom heißt <b>saures H-Atom</b> („acides H“).</p>
@@ -117,10 +117,10 @@ export const STATIONEN = [
       { k: 'task', t: 'cls', q: 'Schritt 3: Zusammenführen. Was kann das Teilchen sein?', cats: ['nur Säure', 'nur Base', 'beides möglich', 'weder noch'],
         items: [['{NH4^+}: saures H ja, freies Paar nein', 0], ['{CH4}: saures H nein, freies Paar nein', 3], ['{H2O}: saures H ja, freies Paar ja', 2], ['{Na^+}: saures H nein, freies Paar nein', 3], ['{NH3}: saures H ja, freies Paar ja', 2]],
         ex: '{H2O} und {NH3} haben beides. Was sie tun, entscheidet der <b>Partner</b>: Gegenüber {HCl} nimmt {H2O} ein Proton auf, gegenüber {NH3} gibt es eines ab. Die Voraussetzung ist nötig, aber der Partner entscheidet.' },
-      { k: 'task', t: 'gap', q: 'Schritt 4: Ergänze den Hefteintrag.',
+      { k: 'task', t: 'gap', q: 'Schritt 4: Ergänze den Eintrag.',
         text: 'Eine <b>Säure</b> ist ein Protonen[donator|akzeptor]. Voraussetzung: Das Teilchen hat ein [saures H-Atom|freies Elektronenpaar|Neutron], also ein H-Atom in einer [polaren|unpolaren|ionischen] Bindung (zum Beispiel H–O, H–N oder H–Cl). Eine <b>Base</b> ist ein Protonen[akzeptor|donator]. Voraussetzung: Das Teilchen hat ein [freies Elektronenpaar|saures H-Atom|positives Ion], das die neue Bindung zum Proton bildet.',
-        ex: 'Genau das schreibst du jetzt in dein Heft.' },
-      { k: 'info', h: '📝 Hefteintrag: Voraussetzungen für Säure und Base', merk: true, html: `<p class="note">Schreibe das in dein Heft ab, bevor du weitermachst. Zeichne dazu je ein Beispiel.</p>
+        ex: 'Genau das schreibst du jetzt in GoodNotes (oder deine Notizen-App).' },
+      { k: 'info', h: '📝 Eintrag: Voraussetzungen für Säure und Base', merk: true, html: `<p class="note">Schreibe das in <b>GoodNotes</b> (oder deine Notizen-App auf dem iPad) ab, bevor du weitermachst. Zeichne dazu je ein Beispiel mit dem Stift. Tipp: „Merkkarte sichern“ unten erzeugt ein PDF, das du in GoodNotes öffnen kannst.</p>
         <div class="merk"><b>Säure = Protonendonator</b><br>Voraussetzung: Das Teilchen besitzt ein <b>saures H-Atom</b>, also ein H-Atom in einer <b>polaren Bindung</b> (H an O, N oder Cl; ΔEN ≥ 0,5).<br>Beispiele: {HCl}, {H3O^+}, {NH4^+}, {H2O}, {CH3COOH} (nur das H an O).</div>
         <div class="merk"><b>Base = Protonenakzeptor</b><br>Voraussetzung: Das Teilchen besitzt ein <b>freies Elektronenpaar</b> (••). Es bildet die neue Bindung zum Proton, denn das Proton bringt keine Elektronen mit.<br>Beispiele: {H2O}, {NH3}, {OH^-}.</div>
         <div class="merk"><b>Beachte:</b> Ohne saures H (zum Beispiel {Na^+}, {Cl^-}, {CH4}) keine Säure. Ohne freies Paar (zum Beispiel {NH4^+}, {CH4}) keine Base. Hat ein Teilchen beides (zum Beispiel {H2O}), entscheidet der <b>Partner</b>.<br>Schema: {HA} + :B → {A^-} + {HB^+}</div>` },
