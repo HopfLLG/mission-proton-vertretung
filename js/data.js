@@ -32,6 +32,11 @@ export const ILL = {
     ${[[330, 80], [380, 105], [440, 80], [480, 120], [350, 140], [420, 140], [460, 150], [340, 110]].map(([x, y]) => blob(x, y)).join('')}
     ${pill(400, 70, '+', '#3f6fa0')}${pill(424, 84, '−', '#8e6cc7')}
     <text x="130" y="195" text-anchor="middle" class="lbl b">fast alle Teilchen haben ein Proton abgegeben</text><text x="410" y="195" text-anchor="middle" class="lbl b">nur sehr wenige haben ein Proton abgegeben</text>`, 540, 205, 'Links Salzsäure mit vielen Ionen, rechts Essigsäure überwiegend mit unzerlegten Molekülen'),
+  voraussetzungS: bild(`${sp('HCl', 90, 62, { s: 1.4 })}${sp('H2O', 250, 62, { s: 1.4 })}${sp('CH4', 410, 62, { s: 1.4 })}
+    <text x="90" y="125" text-anchor="middle" class="lbl b">H–Cl: polar</text><text x="250" y="125" text-anchor="middle" class="lbl b">H–O: polar</text><text x="410" y="125" text-anchor="middle" class="lbl">H–C: kaum polar</text>
+    <text x="90" y="30" text-anchor="middle" class="dp" font-size="15">δ+  δ−</text>`, 500, 140, 'Chlorwasserstoff und Wasser haben polare H-Bindungen, Methan nicht'),
+  voraussetzungB: bild(`${sp('H2O', 90, 70, { s: 1.5 })}${sp('NH3', 250, 66, { s: 1.5 })}${sp('OH-', 410, 66, { s: 1.5 })}
+    <text x="90" y="135" text-anchor="middle" class="lbl b">2 freie Paare</text><text x="250" y="135" text-anchor="middle" class="lbl b">1 freies Paar</text><text x="410" y="135" text-anchor="middle" class="lbl b">3 freie Paare</text>`, 500, 150, 'Wasser, Ammoniak und Hydroxid-Ion mit freien Elektronenpaaren als Punkte'),
   proton: bild(`<g transform="translate(110 70)"><circle r="42" fill="#fff" stroke="#8a847c" stroke-width="2" stroke-dasharray="4 5"/><circle r="12" fill="#3f6fa0"/><text y="5" class="atx" font-size="14" fill="#fff">p⁺</text><circle cx="42" cy="0" r="7" fill="#c0392b"/><text x="42" y="3.5" class="atx" font-size="9" fill="#fff">e⁻</text></g>
     <text x="110" y="135" text-anchor="middle" class="lbl">H-Atom: 1 Proton + 1 Elektron</text>
     <text x="230" y="72" class="arr">→</text><text x="230" y="48" text-anchor="middle" class="lbl b">gibt e⁻ ab</text>
@@ -81,6 +86,44 @@ export const STATIONEN = [
         opts: ['A wird um eine Ladung negativer, B um eine Ladung positiver.', 'A wird positiver, B negativer.', 'Beide bleiben unverändert.', 'Beide werden positiver.'], a: 0,
         fb: { 1: 'Das Proton ist positiv. Wer es abgibt, verliert eine positive Ladung und wird negativer.', 2: 'Das Proton nimmt seine Ladung mit. Also ändern sich beide Teilchen.', 3: 'Insgesamt bleibt die Ladung erhalten: Was A verliert, bekommt B.' },
         ex: 'Ladungsbilanz: Die Summe der Ladungen ist vor und nach der Reaktion gleich.' },
+    ],
+  },
+  {
+    id: 'voraus', stufe: 'Pflicht', nr: 2, icon: '🔑', titel: 'Wer kann was?', kurz: 'Voraussetzungen für Säure und Base, Schritt für Schritt', min: 15,
+    ziel: 'Du nennst die Voraussetzungen, unter denen ein Teilchen als Säure (saures H-Atom) und als Base (freies Elektronenpaar) wirken kann, und schreibst sie als Hefteintrag auf.',
+    steps: [
+      { k: 'info', h: 'Schritt 1: Wer kann ein Proton abgeben?', html: `${ILL.voraussetzungS}
+        <p>Ein Teilchen kann nur ein Proton abgeben, wenn es überhaupt ein <b>H-Atom</b> hat. Aber nicht jedes H-Atom lässt sich leicht abgeben. Es muss in einer <b>polaren Bindung</b> sitzen: Das H-Atom trägt dann eine positive Teilladung <span class="dp">δ+</span> und lässt sich als {H^+} abspalten. Ein solches H-Atom heißt <b>saures H-Atom</b> („acides H“).</p>
+        <p>Du kennst die Regel: <b>ΔEN ≥ 0,5</b> bedeutet polar. EN-Werte: H 2,2 · C 2,6 · N 3,0 · O 3,4 · Cl 3,2.</p>` },
+      { k: 'task', t: 'cls', q: 'Schritt 1a: Ist das H-Atom in dieser Bindung ein saures H-Atom (polare Bindung)?', cats: ['saures H (polar)', 'kein saures H'],
+        items: [['H–Cl (ΔEN = 1,0)', 0], ['H–O (ΔEN = 1,2)', 0], ['H–N (ΔEN = 0,8)', 0], ['H–C (ΔEN = 0,4)', 1]],
+        ex: 'Nur wenn H an ein viel stärker ziehendes Atom (O, N, Cl) gebunden ist, ist die Bindung polar. Bei H–C (ΔEN = 0,4) ist sie nahezu unpolar: kein saures H.' },
+      { k: 'task', t: 'cls', q: 'Schritt 1b: Hat das Teilchen ein saures H-Atom?', cats: ['ja', 'nein'],
+        items: [['{HCl}', 0], ['{H3O^+}', 0], ['{NH4^+}', 0], ['{H2O}', 0], ['{CH4}: Alle H sind an C gebunden', 1], ['{Cl^-}: Es ist gar kein H-Atom da', 1], ['{Na^+}: Es ist gar kein H-Atom da', 1]],
+        ex: 'Ohne H-Atom (wie {Cl^-}, {Na^+}) oder mit nur H–C-Bindungen (wie {CH4}) gibt es nichts, was als Proton abgegeben werden kann.' },
+      { k: 'task', t: 'mc', q: 'Schritt 1c: Essigsäure ist {CH3}–C(=O)–O–H. Welches H-Atom wird als Proton abgegeben?',
+        opts: ['Das H-Atom an der O–H-Gruppe', 'Alle drei H-Atome an der {CH3}-Gruppe', 'Ein H-Atom an der {CH3}-Gruppe', 'Keines'], a: 0,
+        fb: { 1: 'Die H-Atome der {CH3}-Gruppe sitzen an C: H–C ist (fast) unpolar.', 2: 'Auch ein einzelnes H an C ist nicht sauer.', 3: 'Essigsäure ist eine Säure: Das H an O ist ein saures H-Atom.' },
+        ex: 'Von vier H-Atomen ist nur das am Sauerstoff sauer (H–O, ΔEN = 1,2).' },
+      { k: 'info', h: 'Schritt 2: Wer kann ein Proton aufnehmen?', html: `${ILL.voraussetzungB}
+        <p>Das Proton hat <b>keine Elektronen</b> und ist positiv geladen. Damit es sich an ein Teilchen binden kann, muss dieses ein <b>Elektronenpaar liefern</b>, das nicht schon in einer Bindung steckt: ein <b>freies Elektronenpaar</b> (in der Zeichnung als zwei Punkte ••).</p>` },
+      { k: 'task', t: 'mc', q: 'Schritt 2a: Warum braucht eine Base ein freies Elektronenpaar?',
+        opts: ['Das Proton bringt keine Elektronen mit. Das freie Paar bildet die neue Bindung zum Proton.', 'Damit das Teilchen negativ wird.', 'Damit das Teilchen ein H-Atom hat.', 'Damit das Proton sein Elektron zurückbekommt.'], a: 0,
+        fb: { 1: 'Es muss nicht negativ sein, auch {NH3} ist neutral und nimmt Protonen auf.', 2: 'Ein H-Atom braucht die Säure, nicht die Base.', 3: 'Das Proton hat nie ein Elektron: {H^+} ist ein H-Atom ohne Elektron.' },
+        ex: 'Beide Elektronen der neuen Bindung kommen vom Teilchen mit dem freien Paar.' },
+      { k: 'task', t: 'cls', q: 'Schritt 2b: Hat das Teilchen ein freies Elektronenpaar?', cats: ['ja', 'nein'],
+        items: [['{H2O} (am O-Atom)', 0], ['{NH3} (am N-Atom)', 0], ['{OH^-} (am O-Atom)', 0], ['{NH4^+}: Alle Elektronenpaare stecken in Bindungen', 1], ['{CH4}: Alle Elektronenpaare stecken in Bindungen', 1], ['{Na^+}: Es ist kein Atom mit Elektronenpaar frei', 1]],
+        ex: '{NH4^+} und {CH4} haben vier Bindungen und kein freies Paar. Deshalb können sie kein Proton aufnehmen.' },
+      { k: 'task', t: 'cls', q: 'Schritt 3: Zusammenführen. Was kann das Teilchen sein?', cats: ['nur Säure', 'nur Base', 'beides möglich', 'weder noch'],
+        items: [['{NH4^+}: saures H ja, freies Paar nein', 0], ['{CH4}: saures H nein, freies Paar nein', 3], ['{H2O}: saures H ja, freies Paar ja', 2], ['{Na^+}: saures H nein, freies Paar nein', 3], ['{NH3}: saures H ja, freies Paar ja', 2]],
+        ex: '{H2O} und {NH3} haben beides. Was sie tun, entscheidet der <b>Partner</b>: Gegenüber {HCl} nimmt {H2O} ein Proton auf, gegenüber {NH3} gibt es eines ab. Die Voraussetzung ist nötig, aber der Partner entscheidet.' },
+      { k: 'task', t: 'gap', q: 'Schritt 4: Ergänze den Hefteintrag.',
+        text: 'Eine <b>Säure</b> ist ein Protonen[donator|akzeptor]. Voraussetzung: Das Teilchen hat ein [saures H-Atom|freies Elektronenpaar|Neutron], also ein H-Atom in einer [polaren|unpolaren|ionischen] Bindung (zum Beispiel H–O, H–N oder H–Cl). Eine <b>Base</b> ist ein Protonen[akzeptor|donator]. Voraussetzung: Das Teilchen hat ein [freies Elektronenpaar|saures H-Atom|positives Ion], das die neue Bindung zum Proton bildet.',
+        ex: 'Genau das schreibst du jetzt in dein Heft.' },
+      { k: 'info', h: '📝 Hefteintrag: Voraussetzungen für Säure und Base', merk: true, html: `<p class="note">Schreibe das in dein Heft ab, bevor du weitermachst. Zeichne dazu je ein Beispiel.</p>
+        <div class="merk"><b>Säure = Protonendonator</b><br>Voraussetzung: Das Teilchen besitzt ein <b>saures H-Atom</b>, also ein H-Atom in einer <b>polaren Bindung</b> (H an O, N oder Cl; ΔEN ≥ 0,5).<br>Beispiele: {HCl}, {H3O^+}, {NH4^+}, {H2O}, {CH3COOH} (nur das H an O).</div>
+        <div class="merk"><b>Base = Protonenakzeptor</b><br>Voraussetzung: Das Teilchen besitzt ein <b>freies Elektronenpaar</b> (••). Es bildet die neue Bindung zum Proton, denn das Proton bringt keine Elektronen mit.<br>Beispiele: {H2O}, {NH3}, {OH^-}.</div>
+        <div class="merk"><b>Beachte:</b> Ohne saures H (zum Beispiel {Na^+}, {Cl^-}, {CH4}) keine Säure. Ohne freies Paar (zum Beispiel {NH4^+}, {CH4}) keine Base. Hat ein Teilchen beides (zum Beispiel {H2O}), entscheidet der <b>Partner</b>.<br>Schema: {HA} + :B → {A^-} + {HB^+}</div>` },
     ],
   },
   {
@@ -178,7 +221,8 @@ export const STATIONEN = [
 ];
 
 // Freischaltung: Station -> benötigt (alle). Bonus-Stationen sperren nichts.
-export const FREI = { fall: [], proton: ['fall'], faehre: ['proton'], wasser: ['faehre'], paare: ['wasser'], neutral: ['wasser'], verduennen: ['neutral'] };
+STATIONEN.forEach((s, i) => { s.nr = i; });
+export const FREI = { fall: [], proton: ['fall'], voraus: ['proton'], faehre: ['voraus'], wasser: ['faehre'], paare: ['wasser'], neutral: ['wasser'], verduennen: ['neutral'] };
 
 export const LEVEL = [
   [0, 'Laborpraktikant:in', '🥼'], [120, 'Protonen-Pendler:in', '⛴️'], [300, 'Donator-Detektiv:in', '🔎'],

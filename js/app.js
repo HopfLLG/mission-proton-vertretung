@@ -242,7 +242,7 @@ function isFree(st) {
 function stars(n) { return [0, 1, 2].map((i) => `<span class="${i < n ? 'on' : ''}">★</span>`).join(''); }
 function viewStart(root) {
   const done = (id) => !!S.prog.stations[id]?.done;
-  const pf = ['fall', 'proton', 'faehre', 'wasser'], nPf = pf.filter(done).length;
+  const pf = ['fall', 'proton', 'voraus', 'faehre', 'wasser'], nPf = pf.filter(done).length;
   const row = (stufe, titel, was, min, ids) => h('tr', {}, h('td', {}, h('span', { class: 'tag ' + stufe.toLowerCase() }, stufe)), h('td', {}, h('b', {}, titel), h('br'), was), h('td', {}, min), h('td', {}, ids.every(done) ? '✅' : ids.some(done) ? '🔶' : '⬜'));
   root.append(h('section', { class: 'start' },
     h('p', { class: 'eyebrow' }, `Hallo ${S.me.alias}!`),
@@ -251,21 +251,21 @@ function viewStart(root) {
       h('p', { html: 'Deine Arbeit in dieser Stunde fließt in die <b>Sonstige Mitarbeit (SoMiNo)</b> ein. Frau Hopf sieht nach der Stunde, <b>welche Stationen du geschafft hast und wie viele Aufgaben du richtig gelöst hast</b> (Sterne). Deshalb: Melde dich mit deinem <b>richtigen Vornamen</b> an, arbeite selbstständig und ehrlich.' })),
     h('div', { class: 'card' }, h('h2', {}, '🎯 Das erwarte ich von dir'),
       h('ol', { class: 'rules' },
-        h('li', { html: '<b>Pflicht (mindestens):</b> Station 0 bis 3 vollständig. Alle Aufgaben bearbeiten und die Laborziele der Protonen-Fähre erfüllen. Das sind etwa 40 bis 50 Minuten.' }),
-        h('li', { html: '<b>Ziel:</b> Station 5 „Neutralisation neu gedacht“.' }),
-        h('li', { html: '<b>Zusatz</b> für Schnelle: Station 6 „Verdünnen ≠ Neutralisieren“ und die Bonus-Station 4.' }),
-        h('li', { html: '<b>Ins Heft:</b> Schreibe die <b>Merkkarte</b> (Ende von Station 3) und die Gleichung der Neutralisation (Station 5) ab.' }),
+        h('li', { html: '<b>Pflicht (mindestens):</b> Station 0 bis 4 vollständig. Alle Aufgaben bearbeiten und die Laborziele der Protonen-Fähre erfüllen. Das sind etwa 55 bis 65 Minuten.' }),
+        h('li', { html: '<b>Ziel:</b> Station 6 „Neutralisation neu gedacht“.' }),
+        h('li', { html: '<b>Zusatz</b> für Schnelle: Station 7 „Verdünnen ≠ Neutralisieren“ und die Bonus-Station 5.' }),
+        h('li', { html: '<b>Ins Heft:</b> Schreibe den <b>Hefteintrag „Voraussetzungen für Säure und Base“</b> (Ende von Station 2), die <b>Merkkarte</b> (Ende von Station 4) und die Gleichung der Neutralisation (Station 6) ab.' }),
         h('li', { html: '<b>Arbeitsweise:</b> allein und leise, mit deinem Gerät und deinem Heft. Lies die Rückmeldungen zu falschen Antworten. Du hast pro Aufgabe einen zweiten Versuch. Der erste Versuch zählt voll, der zweite halb. Rate nicht, lies die Hinweise.' }),
         h('li', { html: '<b>Hilfe:</b> erst Text und Hinweis lesen, dann leise die Sitznachbarin oder den Sitznachbarn fragen, dann die Aufsicht.' }))),
     h('div', { class: 'card' }, h('h2', {}, '⏱ Zeitplan für 90 Minuten'),
       h('table', { class: 'ttab zeit' }, h('thead', {}, h('tr', {}, h('th', {}, 'Stufe'), h('th', {}, 'Was'), h('th', {}, 'Wann'), h('th', {}, ''))),
         h('tbody', {},
-          row('Pflicht', 'Stationen 0 bis 3', 'Brønsted entdecken: Wer gibt ein Proton ab, wer nimmt es auf?', 'Min. 10 bis 55', pf),
-          row('Ziel', 'Station 5', 'Neutralisation als Protonenübertragung', 'Min. 55 bis 75', ['neutral']),
-          row('Zusatz', 'Station 6 und Bonus 4', 'Verdünnen oder Neutralisieren? Säure-Base-Paare', 'ab Min. 75', ['verduennen']))),
-      h('p', { class: 'note' }, 'Die letzten 10 Minuten: Heft abschließen, Station sauber beenden. Die Spiele sind heute gesperrt.')),
-    h('div', { class: 'card' }, h('h2', {}, '📊 Dein Stand'), h('p', { html: `Pflicht: <b>${nPf} von 4</b> Stationen geschafft.` }),
-      h('div', { class: 'xpbar big' }, h('i', { style: `width:${nPf / 4 * 100}%` }))),
+          row('Pflicht', 'Stationen 0 bis 4', 'Brønsted entdecken: Voraussetzungen für Säure und Base, Protonen-Fähre', 'Min. 10 bis 70', pf),
+          row('Ziel', 'Station 6', 'Neutralisation als Protonenübertragung', 'Min. 70 bis 85', ['neutral']),
+          row('Zusatz', 'Station 7 und Bonus 5', 'Verdünnen oder Neutralisieren? Säure-Base-Paare', 'wenn Zeit bleibt', ['verduennen']))),
+      h('p', { class: 'note' }, 'Die letzten 5 Minuten: Heft abschließen, Station sauber beenden. Die Spiele sind heute gesperrt.')),
+    h('div', { class: 'card' }, h('h2', {}, '📊 Dein Stand'), h('p', { html: `Pflicht: <b>${nPf} von 5</b> Stationen geschafft.` }),
+      h('div', { class: 'xpbar big' }, h('i', { style: `width:${nPf / 5 * 100}%` }))),
     h('p', { class: 'center' }, h('a', { class: 'btn primary xl', href: '#/karte' }, 'Los geht’s: zur Missionskarte 🚀')),
     h('p', { class: 'note center' }, 'Gespeichert werden nur dein Vorname, die PIN (verschlüsselt), XP, Sterne und die Zahl der gespielten Runden. Du kannst dich mit Vorname und PIN auf jedem Gerät wieder anmelden.')));
 }

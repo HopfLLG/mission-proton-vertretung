@@ -13,11 +13,12 @@ export const SP = {
   'OH-': { name: 'Hydroxid-Ion', atoms: [['O', 0, 0], ['H', 0, 23]], bonds: [[0, 1]], lp: [[-17, -4], [17, -4], [-5, -19], [5, -19]], dock: [0, -23], q: '−', qp: [24, -14] },
   'NH4+': { name: 'Ammonium-Ion', atoms: [['N', 0, 0], ['H', -20, -15], ['H', 20, -15], ['H', -20, 16], ['H', 20, 16]], bonds: [[0, 1], [0, 2], [0, 3], [0, 4]], lp: [], q: '+', qp: [34, -28] },
   'Cl-': { name: 'Chlorid-Ion', atoms: [['Cl', 0, 0]], bonds: [], lp: [[0, -22], [0, 22], [-22, 0], [22, 0]], q: '−', qp: [22, -16] },
+  CH4: { name: 'Methan', atoms: [['C', 0, 0], ['H', -20, -15], ['H', 20, -15], ['H', -20, 16], ['H', 20, 16]], bonds: [[0, 1], [0, 2], [0, 3], [0, 4]], lp: [] },
   HAc: { name: 'Essigsäure', atoms: [['X', -42, 12, 'CH₃'], ['C', -12, 0], ['O', -12, -26], ['O', 18, 12], ['H', 36, 25]], bonds: [[0, 1], [1, 2, 1], [1, 3], [3, 4]], lp: [[6, 0], [30, 8], [28, 2], [2, -30], [-24, -30]], dock: [-30, -34] },
   'Ac-': { name: 'Acetat-Ion', atoms: [['X', -42, 12, 'CH₃'], ['C', -12, 0], ['O', -12, -26], ['O', 18, 12]], bonds: [[0, 1], [1, 2, 1], [1, 3]], lp: [[2, -30], [-24, -30], [32, 10], [28, 24], [18, 28]], q: '−', qp: [36, -10] },
 };
 // Reihenfolge der Teilchenzeichnung für Kurzbeschriftungen
-export const SPF = { H2O: '{H2O}', HCl: '{HCl}', NH3: '{NH3}', 'H3O+': '{H3O^+}', 'OH-': '{OH^-}', 'NH4+': '{NH4^+}', 'Cl-': '{Cl^-}', HAc: '{CH3COOH}', 'Ac-': '{CH3COO^-}' };
+export const SPF = { H2O: '{H2O}', HCl: '{HCl}', NH3: '{NH3}', 'H3O+': '{H3O^+}', 'OH-': '{OH^-}', 'NH4+': '{NH4^+}', 'Cl-': '{Cl^-}', HAc: '{CH3COOH}', 'Ac-': '{CH3COO^-}', CH4: '{CH4}' };
 
 // SVG-Gruppe eines Teilchens. opt: s (Maßstab), hid (Index eines Atoms, das fehlt), mark (Klasse)
 export function sp(id, x, y, opt = {}) {
