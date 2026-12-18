@@ -178,7 +178,7 @@ export const STATIONEN = [
     ],
   },
   {
-    id: 'neutral', stufe: 'Ziel', nr: 5, ds: 2, icon: '⚖️', titel: 'Neutralisation neu gedacht', kurz: 'Protonenübertragung statt „Säure + Lauge“', min: 12,
+    id: 'neutral', stufe: 'Zusatz', nr: 5, ds: 2, icon: '⚖️', titel: 'Neutralisation neu gedacht', kurz: 'Protonenübertragung statt „Säure + Lauge“', min: 12,
     ziel: 'Du erklärst die Neutralisation als Übertragung eines Protons von {H3O^+} auf {OH^-} und benennst die Zuschauer-Ionen.',
     steps: [
       { k: 'info', h: 'Was passiert wirklich?', html: `<p>Salzsäure enthält {H3O^+} und {Cl^-}. Natronlauge enthält {Na^+} und {OH^-}. Beim Zusammengießen gilt:</p>
