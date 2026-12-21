@@ -50,7 +50,7 @@ function faehre(box, onProgress) {
       ${sp(r.a[0], POS[0][0], POS[0][1], { s: SC, click: 1 })}<text x="280" y="112" class="pls big">+</text>${sp(r.a[1], POS[1][0], POS[1][1], { s: SC, click: 1 })}
       <text x="${POS[0][0]}" y="178" class="lbl" text-anchor="middle">${SP[r.a[0]].name}</text><text x="${POS[1][0]}" y="178" class="lbl" text-anchor="middle">${SP[r.a[1]].name}</text></svg>`;
     out.className = 'fout';
-    out.innerHTML = done.has(cur) ? '' : '👆 <b>Welches H-Atom wandert als Proton?</b> Klicke darauf. Tipp: Das Teilchen mit dem freien Elektronenpaar (••) nimmt es auf.';
+    out.innerHTML = done.has(cur) ? '' : '👆 <b>Welches H-Atom wandert als Proton?</b> Klicke darauf. Tipp: Der Empfänger bindet es mit einem freien Elektronenpaar (im Bild ein Strich am Atom).';
     stage.querySelectorAll('.at.ha').forEach((g) => {
       const go = () => click(g);
       g.addEventListener('click', go);
@@ -65,7 +65,7 @@ function faehre(box, onProgress) {
     if (idx !== r.don) {
       beep('bad'); g.classList.remove('shake'); void g.getBoundingClientRect(); g.classList.add('shake');
       out.className = 'fout bad';
-      out.innerHTML = '❌ Dieses H-Atom bleibt fest. ' + (SP[r.a[idx]].lp && SP[r.a[idx]].lp.length ? `${rich(SPF[r.a[idx]])} hat ein freies Elektronenpaar: Es ist der <b>Empfänger</b>, nicht der Geber.` : 'Suche das Teilchen ohne freies Elektronenpaar: Es gibt sein H als Proton ab.');
+      out.innerHTML = '❌ Dieses H-Atom bleibt fest. ' + (SP[r.a[idx]].lp && SP[r.a[idx]].lp.length ? `${rich(SPF[r.a[idx]])} nimmt hier das Proton mit einem freien Elektronenpaar auf: Es ist der <b>Empfänger</b>, nicht der Geber.` : 'Suche das Teilchen, das sein H als Proton abgibt.');
       return;
     }
     locked = true;
